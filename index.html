@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>After UE Tour | Mikumi National Park | Book Your Seat</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef9f0;
+            color: #1e2a2e;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* hero section with dynamic overlay (updated with animal-focused image) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1564760055775-d63b17a55c44?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center 35%;
+            background-attachment: fixed;
+            color: white;
+            padding: 100px 0 90px;
+            text-align: center;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll;
+                padding: 70px 0 60px;
+            }
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+        }
+
+        .hero .fire-text {
+            background: linear-gradient(135deg, #FF8C42, #FF3D00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #E67E22;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+            background-color: #f39c12dd;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #F4A261;
+            color: #2c3e2f;
+            font-weight: 800;
+            padding: 14px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: #E76F51;
+            color: white;
+            box-shadow: 0 8px 18px rgba(231,111,81,0.4);
+        }
+
+        .btn-primary:hover {
+            background: #D85a3a;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: #E76F51;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #E76F51;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-card {
+            background: linear-gradient(145deg, #fff, #fef3e8);
+            border-left: 6px solid #E76F51;
+        }
+
+        .seat-urgency {
+            background: #FEF1E6;
+            border-radius: 28px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 40px 0 20px;
+        }
+
+        .price-plan {
+            background: #2C3E2F;
+            color: white;
+            border-radius: 32px;
+            padding: 32px;
+        }
+
+        .price-plan .highlight {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #F4A261;
+        }
+
+        .contact-icon {
+            background: #E76F51;
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: white;
+        }
+
+        .grid-2cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .grid-3cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 99;
+            transition: 0.2s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.08);
+            background: #128C7E;
+        }
+
+        footer {
+            background: #1E2A2E;
+            color: #ddd;
+            text-align: center;
+            padding: 32px 20px;
+            margin-top: 64px;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        .count-badge {
+            background: #E76F51;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 800;
+            display: inline-block;
+        }
+
+        .step-number {
+            background: #F4A261;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #1e2a2e;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #E76F5140, transparent);
+        }
+
+        /* NEW: animal background section (wildlife hero) */
+        .wildlife-bg-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center 50%;
+            background-attachment: fixed;
+            border-radius: 48px;
+            margin: 60px 0;
+            padding: 80px 24px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .wildlife-bg-section {
+                background-attachment: scroll;
+                padding: 50px 20px;
+                border-radius: 32px;
+            }
+        }
+
+        .wildlife-bg-section h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+        }
+
+        .wildlife-bg-section p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            font-weight: 500;
+        }
+
+        .wildlife-bg-section .btn-light {
+            background: #F4A261;
+            color: #1e2a2e;
+            border: none;
+            font-weight: bold;
+        }
+
+        .wildlife-bg-section .btn-light:hover {
+            background: #E76F51;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/255788515750?text=🔥%20Nina%20hamu%20ya%20kuhifadhi%20SEAT%20Mikumi%20After%20UE%20Tour!%20Ninaelekea%20kulipa%20deposit%2010,000%20TZS.%20Naomba%20maelekezo%20zaidi." class="floating-wa" target="_blank" rel="noopener">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Hero Section (now features a stunning animal image of zebras & giraffes in savannah) -->
+<section class="hero">
+    <div class="container">
+        <span class="hero-badge"><i class="fas fa-fire"></i> OFFICIAL LAUNCH 🔥</span>
+        <h1>🔥 RASMI TUMEANZA KUUZA SEAT ZA <span class="fire-text">MIKUMI TOUR</span> – AFTER UE 🔥</h1>
+        <p style="font-size: 1.3rem; margin: 20px 0 12px; font-weight: 500;">🎓 UE ikiisha 🔔 <strong>TWENZETU MIKUMI NATIONAL PARK</strong> 🦒🦓</p>
+        <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto 32px; opacity: 0.9;">🚌 2 Days, 1 Night • Mapumziko halisi baada ya stress za UE • Safari ya kumbukumbu</p>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;">
+            <a href="#booking" class="btn btn-primary"><i class="fas fa-ticket-alt"></i> Hifadhi Seat Yako Sasa</a>
+            <a href="#payment-plan" class="btn btn-outline-light"><i class="fas fa-coins"></i> Angalia Mfumo wa Malipo</a>
+        </div>
+        <div style="margin-top: 48px;">
+            <span class="count-badge"><i class="fas fa-chair"></i> SEAT 28 TU — ZIKISHA HATUONGEZI</span>
+        </div>
+    </div>
+</section>
+
+<!-- Main container -->
+<div class="container">
+    <!-- Highlights -->
+    <div style="margin: 60px 0 30px;">
+        <div class="grid-3cols">
+            <div class="card stats-card">
+                <i class="fas fa-calendar-week" style="font-size: 2.2rem; color: #E76F51;"></i>
+                <h3 style="margin: 16px 0 8px;">🎓 AFTER UE TOUR</h3>
+                <p>Mapumziko ya kutosha baada ya mitihani. Safari ya kuleta nguvu mpya, kuchaji tena na marafiki zako.</p>
+            </div>
+            <div class="card stats-card">
+                <i class="fas fa-bus" style="font-size: 2.2rem; color: #E76F51;"></i>
+                <h3 style="margin: 16px 0 8px;">🚌 2 Days, 1 Night</h3>
+                <p>Usafiri wa starehe, game drive ya kufurahisha, na mapumziko ndani ya Mikumi National Park.</p>
+            </div>
+            <div class="card stats-card">
+                <i class="fas fa-tag" style="font-size: 2.2rem; color: #E76F51;"></i>
+                <h3 style="margin: 16px 0 8px;">🎟️ Nafasi 28 Pekee</h3>
+                <p>Kiwango kidogo cha ushiriki kuhakikisha ubora na faraja. Usikose nafasi yako — haraka!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Urgency message + countdown reminder -->
+    <div class="seat-urgency">
+        <div>
+            <i class="fas fa-hourglass-half" style="font-size: 2rem; color: #E76F51;"></i>
+            <h3 style="font-weight: 800; margin-top: 6px;">⚠️ Usingoje dakika za mwisho!</h3>
+            <p>Seat zinakwenda haraka sana. Watu wengi wameanza kuhifadhi, usiache nafasi yako ikwende mbele ya macho yako.</p>
+        </div>
+        <div style="background: white; padding: 12px 22px; border-radius: 60px;">
+            <i class="fas fa-chair"></i> <strong style="font-size: 1.6rem;">28</strong> SEATS LEFT
+        </div>
+    </div>
+
+    <!-- Payment Plan Section (CORE) -->
+    <div id="payment-plan" style="margin: 48px 0 32px;">
+        <h2 class="section-title">💰 Mfumo wa Malipo wa Kijanja (Flexible Payment)</h2>
+        <div class="price-plan">
+            <div class="grid-2cols" style="gap: 32px; align-items: center;">
+                <div>
+                    <i class="fas fa-hand-holding-usd" style="font-size: 2.5rem; color: #F4A261;"></i>
+                    <h3 style="font-size: 1.8rem; margin: 12px 0;">Deposit <span class="highlight">10,000 TZS</span></h3>
+                    <p><i class="fas fa-check-circle" style="color: #F4A261;"></i> Lipa 10,000 TZS kushika seat yako mara moja</p>
+                    <p><i class="fas fa-check-circle" style="color: #F4A261;"></i> Punguza taratibu kadri unavyoweza kabla ya safari</p>
+                    <p><i class="fas fa-check-circle" style="color: #F4A261;"></i> Baada ya hapo kila wiki unaweza toa <strong>5,000 TZS</strong></p>
+                    <p><i class="fas fa-check-circle" style="color: #F4A261;"></i> Hakuna shinikizo — lipa kwa starehe yako mpaka siku ya kuondoka</p>
+                </div>
+                <div style="background: #1e2a2e80; padding: 20px; border-radius: 24px;">
+                    <i class="fas fa-mobile-alt" style="font-size: 2rem;"></i>
+                    <h4>Jinsi ya kulipa deposit</h4>
+                    <p style="margin: 12px 0;">Tuma 10,000 TZS kwa M-Pesa kwa namba:</p>
+                    <p style="font-size: 1.5rem; font-weight: 800; letter-spacing: 1px;">0788 515750</p>
+                    <p>Jina: <strong>Magreth Antipasi</strong></p>
+                    <p><small>Baada ya kutuma, wasiliana namba hiyo kwa WhatsApp au simu kuthibitisha na uhifadhi seat.</small></p>
+                    <a href="tel:+255788515750" class="btn btn-primary" style="margin-top: 16px; background: #F4A261; color: #1e2a2e;"><i class="fas fa-phone-alt"></i> Piga / WhatsApp</a>
+                </div>
+            </div>
+            <hr>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 16px;">
+                <div><i class="fas fa-calendar-week"></i> <strong>Mfumo rahisi:</strong> Deposit → Confirm → Weekly 5k → LIPA HADI SAFARI</div>
+                <div><i class="fas fa-smile-wink"></i> Unaweza kulipa zaidi kwa haraka ukiona inafaa</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Animal background image section – Wild encounter in Mikumi -->
+    <div class="wildlife-bg-section">
+        <h2><i class="fas fa-paw"></i> WANYAMA WA MIKUMI WANAKUSUBIRI</h2>
+        <p>Tembelea pori la Mikumi ukione twiga, tembo, nyumbu, na wanyama wengi wa kuvutia. Hii ni fursa ya kukaribia nature baada ya stress za UE!</p>
+        <a href="#booking" class="btn btn-light"><i class="fas fa-binoculars"></i> JIUNGE NA SAFARI</a>
+    </div>
+
+    <!-- How to book / step-by-step -->
+    <div style="margin: 48px 0 32px;">
+        <h2 class="section-title">📝 Jinsi ya Kuhifadhi Seat Yako</h2>
+        <div class="grid-2cols" style="gap: 32px;">
+            <div class="card" style="text-align: center;">
+                <div class="step-number" style="margin: 0 auto 20px;">1</div>
+                <h3><i class="fas fa-money-bill-wave"></i> Lipa Deposit 10,000 TZS</h3>
+                <p>Tuma kwa namba 0788 515750 (Magreth Antipasi) na uweke kumbukumbu ya jina lako.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div class="step-number" style="margin: 0 auto 20px;">2</div>
+                <h3><i class="fab fa-whatsapp"></i> Thibitisha kupitia Simu/WhatsApp</h3>
+                <p>Wasiliana kwa 0788 515750, tumia jina lako na uthibitishe malipo ya deposit. Utapokea namba ya seat.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div class="step-number" style="margin: 0 auto 20px;">3</div>
+                <h3><i class="fas fa-chart-line"></i> Anza Malipo ya Kila Wiki</h3>
+                <p>Baada ya deposit, kila wiki unaweza toa 5,000 TZS au zaidi. Tunakupa nafasi ya kulipa taratibu.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div class="step-number" style="margin: 0 auto 20px;">4</div>
+                <h3><i class="fas fa-tree"></i> Furahia Safari After UE!</h3>
+                <p>Malipo yakiwa kamili, tunakutakia safari njema Mikumi — twenzetu pamoja!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Inclusions & Highlights -->
+    <div style="margin: 48px 0 32px; background: #FEF3E8; border-radius: 40px; padding: 32px 24px;">
+        <div class="grid-2cols" style="gap: 30px;">
+            <div>
+                <h3><i class="fas fa-list-ul"></i> Safari Package Inajumuisha:</h3>
+                <ul style="margin-top: 20px; list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:#E76F51;"></i> Usafiri wa kwenda na kurudi (Dar es Salaam - Mikumi - Dar)</li>
+                    <li><i class="fas fa-check-circle" style="color:#E76F51;"></i> 1 Night accommodation (lodge/tented camp)</li>
+                    <li><i class="fas fa-check-circle" style="color:#E76F51;"></i> Game drive ya kuvutia ndani ya Mikumi National Park</li>
+                    <li><i class="fas fa-check-circle" style="color:#E76F51;"></i> Meals (breakfast, lunch, dinner) na drinking water</li>
+                    <li><i class="fas fa-check-circle" style="color:#E76F51;"></i> Professional safari guide & crew</li>
+                </ul>
+            </div>
+            <div>
+                <h3><i class="fas fa-clock"></i> Important Info:</h3>
+                <ul style="margin-top: 20px; list-style: none;">
+                    <li><i class="fas fa-calendar-alt"></i> <strong>Departure:</strong> Mara baada ya UE kumalizika (tarehe itatangazwa kwa waliobooking)</li>
+                    <li><i class="fas fa-users"></i> <strong>Capacity:</strong> Maximum 28 participants — usubiri usipate nafasi</li>
+                    <li><i class="fas fa-tasks"></i> <strong>Malipo:</strong> Mfumo wa kijanja unakupa uhuru wa kulipa kidogo kidogo</li>
+                    <li><i class="fas fa-shield-alt"></i> <strong>Usalama:</strong> Team yenye uzoefu, usafiri salama na ratiba imara</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking & Contact section (ID for anchor) -->
+    <div id="booking" style="margin: 48px 0 24px;">
+        <div class="card" style="background: linear-gradient(115deg, #fff 0%, #FFF2E6 100%); padding: 40px;">
+            <div class="grid-2cols" style="gap: 40px; align-items: center;">
+                <div>
+                    <h2 style="font-size: 1.9rem;"><i class="fas fa-headset"></i> 📲 Book & Payment Confirmation</h2>
+                    <p style="margin: 16px 0; font-size: 1.1rem;">Wasiliana nasi kupitia namba ifuatayo kwa maswali yote, uthibitisho wa deposit au usajili wa seat.</p>
+                    <div style="background: #1e2a2e; color: white; padding: 20px; border-radius: 36px; margin-top: 20px;">
+                        <p><i class="fas fa-phone-alt"></i> <strong>Call / WhatsApp:</strong> <a href="tel:+255788515750" style="color: #F4A261; text-decoration: none;">0788 515750</a></p>
+                        <p><i class="fas fa-user"></i> <strong>Manager:</strong> Magreth Antipasi</p>
+                        <p><i class="fas fa-clock"></i> <strong>Response time:</strong> Haraka sana (asaa 24/7)</p>
+                    </div>
+                    <div style="margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap;">
+                        <a href="https://wa.me/255788515750?text=Hi%20Magreth%2C%20nataka%20kuhifadhi%20seat%20Mikumi%20After%20UE%20Tour.%20Ninawezaje%20kulipa%20deposit%2010%2C000%3F" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Sasa</a>
+                        <a href="tel:+255788515750" class="btn" style="background:#F4A261; color:#1e2a2e;"><i class="fas fa-phone"></i> Piga Simu</a>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-ticket-alt" style="font-size: 5rem; color: #E76F51; opacity: 0.7;"></i>
+                    <h3>🔥 NEXT TOUR MIKUMI – USIKOSE 🔥</h3>
+                    <p>“After UE – Twenzetu Mikumi” ni fursa ya kupumzika na kujenga kumbukumbu za maisha. Hatua za malipo rahisi, usafiri mzuri, na uhakika wa furaha.</p>
+                    <div style="margin-top: 16px;">
+                        <span style="background: #E76F51; color: white; padding: 5px 16px; border-radius: 40px;">Limited OFFER</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial / Social proof simple -->
+    <div style="margin: 32px 0 48px;">
+        <div class="grid-2cols" style="gap: 24px;">
+            <div class="card" style="background: #fff6ed;">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: #E76F51;"></i>
+                <p><em>"Nimeshahifadhi seat yangu! Mfumo wa malipo ni mzuri sana, nimeanza na 10k na ninaendelea. Nawashauri wote wasubiri After UE safari itakuwa bomba!"</em></p>
+                <p><strong>- Aisha K., Dar es Salaam</strong></p>
+            </div>
+            <div class="card" style="background: #fff6ed;">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: #E76F51;"></i>
+                <p><em>"Mikumi ni tamu sana, na kwa team ya Magreth na hii nafasi ya kulipa kidogo kidogo imenifungulia mlango. Seats 28 tu, usikae chali!"</em></p>
+                <p><strong>- John M., Student</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- final CTA bar -->
+    <div style="background: #2C3E2F; border-radius: 48px; padding: 32px 28px; text-align: center; color: white; margin: 32px 0 48px;">
+        <h3><i class="fas fa-fire"></i> UE ikiisha 🔔 Mikuni inatusubiri 🦒🦓</h3>
+        <p style="margin: 16px auto; max-width: 700px;">Hatua moja tu: lipa deposit 10,000 TZS na ushike nafasi yako kati ya 28 pekee. Kila wiki 5,000 TZS na uwe huru! Usichelewe, nafasi zinaisha haraka.</p>
+        <a href="https://wa.me/255788515750?text=Naomba%20kuhifadhi%20seat%20Mikumi%20After%20UE%20Tour%20-%20Nitaanza%20na%20deposit%2010%2C000%20leo" class="btn btn-primary" style="background: #F4A261; color:#1e2a2e; font-weight: bold;" target="_blank"><i class="fab fa-whatsapp"></i> HIFADHI SEAT YAKO</a>
+        <p style="margin-top: 20px; font-size: 0.85rem;"><i class="fas fa-shield-alt"></i> Uhifadhi unathibitishwa baada ya malipo ya deposit kufika. Nafasi ni Limited.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> After UE Tour – Mikumi National Park | Organized by Magreth Antipasi</p>
+        <p>📞 0788 515750 | 📧 (Booking via WhatsApp & Calls) | 📍 Departure: Dar es Salaam</p>
+        <p style="margin-top: 12px; font-size: 0.8rem;">© 2025 Mikumi After UE Experience — Pumziko halisi baada ya stress za UE. Karibu sana!</p>
+        <p>🔥 NEXT TOUR MIKUMI – USIKOSE 🔥</p>
+    </div>
+</footer>
+
+<!-- Smooth scroll & optional interaction -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#" || targetId === "") return;
+            const targetElem = document.querySelector(targetId);
+            if(targetElem) {
+                e.preventDefault();
+                targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    console.log("🔥 Mikumi After UE Tour - Wildlife awaits! Seats: 28 only. Deposit 10,000 TZS to secure.");
+</script>
+</body>
+</html>
